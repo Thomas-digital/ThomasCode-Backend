@@ -1,0 +1,191 @@
+/* css/style.css */
+
+:root {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --primary: #bb86fc; /* Purple */
+    --secondary: #03dac6; /* Teal */
+    --text-main: #ffffff;
+    --text-muted: #b0b0b0;
+    --accent-light: #e0b0ff; /* Lighter Purple for Context Header */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    padding-bottom: 80px;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* --- 1. HEADER (Left Aligned) --- */
+.main-header {
+    padding: 20px 40px;
+    background-color: #1e1e1e;
+    border-bottom: 1px solid #333;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.profile-icon {
+    width: 50px;
+    height: 50px;
+    background-color: #333;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--primary);
+    cursor: pointer;
+    transition: 0.3s;
+}
+.profile-icon:hover { background-color: var(--primary); }
+.profile-icon i { font-size: 1.5rem; color: #fff; }
+
+.header-text h1 { margin: 0; font-size: 1.5rem; color: var(--primary); line-height: 1; }
+.header-text p { margin: 5px 0 0 0; color: #888; font-size: 0.85rem; }
+
+/* --- NAVIGATION (Desktop Right) --- */
+.desktop-nav { margin-left: auto; display: flex; gap: 20px; }
+.desktop-nav a { color: #aaa; font-weight: 500; font-size: 0.9rem; }
+.desktop-nav a:hover { color: var(--primary); }
+
+/* --- MOBILE NAV (Bottom) --- */
+.mobile-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: #1E1E1E;
+    border-top: 1px solid #333;
+    justify-content: space-around;
+    padding: 12px 0;
+    z-index: 1000;
+}
+.nav-item { display: flex; flex-direction: column; align-items: center; font-size: 0.75rem; color: #777; }
+.nav-item i { font-size: 1.4rem; margin-bottom: 4px; }
+.nav-item.active { color: var(--primary); }
+
+/* --- MAIN CONTENT --- */
+.page-title {
+    max-width: 900px;
+    margin: 40px auto 10px auto;
+    padding: 0 20px;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* --- PROJECT CARD --- */
+.project-card {
+    background-color: var(--card-bg);
+    border-radius: 16px;
+    padding: 30px; /* More padding for desktop */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    border: 1px solid #2c2c2c;
+}
+
+/* HEADER ROW */
+.card-header { display: flex; gap: 30px; align-items: flex-start; }
+
+/* IMAGE: 2x Size on Desktop */
+.project-img {
+    width: 160px; /* Doubled from 80px */
+    height: 160px;
+    border-radius: 16px;
+    object-fit: cover;
+    border: 2px solid #333;
+    flex-shrink: 0;
+}
+
+.header-info { flex: 1; }
+.header-info h2 { margin-top: 0; font-size: 1.8rem; }
+.tech-stack { color: #5E5CE6; font-weight: bold; font-size: 0.9rem; margin-bottom: 10px; text-transform: uppercase; }
+.short-desc { color: var(--text-muted); font-size: 1rem; line-height: 1.6; }
+
+/* FULL CONTEXT (Engineering Section) */
+.full-context {
+    margin-top: 25px;
+    padding-top: 25px;
+    border-top: 1px solid #333;
+}
+/* Lighter Color for Context Header */
+.context-title { 
+    color: var(--accent-light); 
+    font-size: 0.85rem; 
+    font-weight: bold; 
+    margin-bottom: 10px; 
+    text-transform: uppercase; 
+    letter-spacing: 1px;
+}
+.context-text { color: #ddd; font-size: 1rem; line-height: 1.7; white-space: pre-line; }
+
+/* BUTTONS */
+.btn-row { margin-top: 25px; display: flex; flex-wrap: wrap; gap: 15px; }
+.btn {
+    padding: 12px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+    display: inline-flex; align-items: center; cursor: pointer; transition: 0.2s; border: none;
+}
+.btn i { margin-right: 8px; }
+
+/* Button Colors */
+.btn-web { background: transparent; border: 1px solid #5E5CE6; color: #5E5CE6; }
+.btn-web:hover { background: #5E5CE6; color: white; }
+.btn-app-code { background: transparent; border: 1px solid #03dac6; color: #03dac6; }
+.btn-app-code:hover { background: #03dac6; color: black; }
+.btn-download { background-color: #2979FF; color: white; }
+.btn-buy { background-color: #00E676; color: black; }
+.btn-locked { background: #2a2a2a; color: #666; cursor: default; border: 1px solid #444; }
+
+/* DETAILS BUTTON (Mobile Only) */
+.btn-details {
+    display: none; /* Hidden on Desktop */
+    background-color: #333; color: white; border-radius: 20px; 
+    padding: 8px 20px; font-size: 0.85rem; margin-left: auto;
+}
+
+/* --- MOBILE VIEW --- */
+@media (max-width: 768px) {
+    .main-header { padding: 15px 20px; }
+    .header-text h1 { font-size: 1.2rem; }
+    .desktop-nav { display: none; }
+    .mobile-nav { display: flex; }
+    
+    .page-title { font-size: 1.5rem; margin-top: 20px; }
+    
+    .project-card { padding: 20px; }
+    .card-header { gap: 15px; }
+    
+    /* Mobile Image Size */
+    .project-img { width: 70px; height: 70px; border-radius: 12px; }
+    .header-info h2 { font-size: 1.2rem; }
+    .short-desc { font-size: 0.85rem; line-height: 1.4; }
+
+    /* COLLAPSIBLE LOGIC */
+    /* By default, hide full context & extra buttons on mobile */
+    .mobile-hidden { display: none; } 
+    .mobile-visible { display: block; }
+
+    /* Show Details Button on Mobile */
+    .btn-details { display: inline-flex; }
+    
+    /* Button Layout */
+    .btn-row { gap: 10px; margin-top: 15px; }
+    .btn { padding: 8px 14px; font-size: 0.85rem; flex: 1; justify-content: center; }
+}

@@ -1,30 +1,44 @@
 <?php
-// api.php - The bridge between your MySQL database and your Flutter App/Website
 header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=UTF-8");
 
-// Connect to the database you just created
-$conn = new mysqli("localhost", "root", "", "portfolio_db");
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "portfolio_db";
 
-// Check connection
+$conn = new mysqli($servername, $username, $password, $dbname);
+
 if ($conn->connect_error) {
     die(json_encode(["error" => "Connection failed: " . $conn->connect_error]));
 }
 
-// Get the projects
-$sql = "SELECT * FROM projects";
-$result = $conn->query($sql);
-
-$projects = array();
-
-if ($result->num_rows > 0) {
-    while($row = $result->fetch_assoc()) {
-        $projects[] = $row;
-    }
+// 1. Check if we want a SPECIFIC Project (Detail View)
+if (isset($_GET['project_id'])) {
+    $id = $conn->real_escape_string($_GET['project_id']);
+    // Fetch EVERYTHING including the long_description
+    $sql = "SELECT * FROM projects WHERE id = '$id'";
+    $result = $conn->query($sql);
+    echo json_encode($result->fetch_assoc());
+} 
+// 2. Check if we want INSIGHTS
+elseif (isset($_GET['type']) && $_GET['type'] == 'insights') {
+    $sql = "SELECT * FROM insights ORDER BY created_at DESC";
+    $result = $conn->query($sql);
+    $data = [];
+    while($row = $result->fetch_assoc()) $data[] = $row;
+    echo json_encode($data);
 }
-
-// Send data as JSON
-echo json_encode($projects);
+// 3. Otherwise, return the Project LIST (Summary only)
+// 3. Otherwise, return the Project LIST
+else {
+    // CHANGE: Select * (ALL columns) so we get 'long_description'
+    $sql = "SELECT * FROM projects";
+    $result = $conn->query($sql);
+    $data = [];
+    while($row = $result->fetch_assoc()) $data[] = $row;
+    echo json_encode($data);
+}
 
 $conn->close();
 ?>
